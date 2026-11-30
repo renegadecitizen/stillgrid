@@ -382,14 +382,14 @@ export function renderDailyPage(kind: DailyKind, data: DailyData, today: string)
 
   const body = `      <h1>Daily ${label} Sudoku <span aria-hidden="true">·</span> ${pretty}</h1>
       <p class="lede">The same puzzle everyone got on ${pretty} — deterministic, graded, and still playable.</p>
-      <p style="text-align:center"><a class="cta" href="/?d=${kind}&amp;date=${date}">Play this daily</a></p>
+      <p style="text-align:center"><a class="cta" rel="nofollow" href="/?d=${kind}&amp;date=${date}">Play this daily</a></p>
       ${renderGrid(p, gridAria)}
       <p class="puzzle-meta">${metaBits}${solved ? ` · <span class="tier-badge tier-${grade.tier_label}">${tierLabel}</span>` : ""}</p>
 
       <h2>What it takes to solve</h2>
       ${techHtml}${killerHint}
 
-      <p>Also on ${pretty}: the <a href="/daily/${otherKind}/${date}">daily ${KIND_LABEL[otherKind].toLowerCase()}</a>.${date !== today ? ` Or jump to <a href="/?d=${kind}">today's ${label.toLowerCase()} daily</a>.` : ""}</p>
+      <p>Also on ${pretty}: the <a href="/daily/${otherKind}/${date}">daily ${KIND_LABEL[otherKind].toLowerCase()}</a>.${date !== today ? ` Or jump to <a rel="nofollow" href="/?d=${kind}">today's ${label.toLowerCase()} daily</a>.` : ""}</p>
 
       <nav class="day-nav" aria-label="Adjacent days">
         ${prevLink}
@@ -481,7 +481,7 @@ export function renderArchiveIndex(today: string): string {
 
   const body = `      <h1>Daily Sudoku Archive</h1>
       <p class="lede">One classic and one killer every day — the same puzzle for everyone, graded by the techniques it actually needs. Miss a day? It's all here.</p>
-      <p><a class="cta" href="/?d=classic">Play today's daily</a></p>
+      <p><a class="cta" rel="nofollow" href="/?d=classic">Play today's daily</a></p>
       <p>Each page below shows the starting grid, the honest difficulty grade, and the exact technique ladder our grader used — then lets you play that day's puzzle.</p>
 
       ${sections}

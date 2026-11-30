@@ -103,6 +103,25 @@ describe("landing pages", () => {
   });
 });
 
+describe("play CTAs", () => {
+  it("never let crawlers follow an SPA entry-param link", () => {
+    const pages = [
+      "learn-coloring.html",
+      "learn-forcing-chains.html",
+      "learn-swordfish.html",
+      "learn-xy-wing.html",
+      "public/evil-sudoku.html",
+      "public/sudoku-16x16.html",
+    ];
+    for (const page of pages) {
+      const html = readFileSync(resolve(WEB, page), "utf8");
+      for (const a of html.match(/<a [^>]*href="\/\?(d|v)=[^>]*>/g) ?? []) {
+        expect(a, page).toContain('rel="nofollow"');
+      }
+    }
+  });
+});
+
 describe("_headers", () => {
   it("caches hashed assets immutably", () => {
     expect(headers).toMatch(/\/assets\/\*/);

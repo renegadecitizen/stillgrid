@@ -150,6 +150,8 @@ describe("renderDailyPage", () => {
     expect(html).toContain("<title>Daily Classic Sudoku — July 6, 2026 | Stillgrid</title>");
     expect(html).toContain('rel="canonical" href="https://stillgrid.app/daily/classic/2026-07-06"');
     expect(html).toContain('href="/?d=classic&amp;date=2026-07-06"');
+    // Play CTAs are SPA entry URLs, not pages to index.
+    expect(html).toContain('rel="nofollow" href="/?d=classic&amp;date=2026-07-06"');
     expect(html).toContain("tier-nightmare");
     expect(html).toContain('<a href="/learn#naked-single">Naked single</a>');
     expect(html).toContain('<a href="/learn-xy-wing">XY-Wing</a>');
