@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#FAF7F2" />
     <title>Swordfish sudoku technique — how it works, with examples | Stillgrid</title>
     <meta name="description" content="Learn the Swordfish: the three-line X-Wing. Interactive step-by-step walkthrough, the pigeonhole logic behind it, the 2-2-2 form everyone misses, and a real puzzle that provably requires a Swordfish." />
-    <link rel="canonical" href="https://stillgrid.app/learn/swordfish" />
+    <link rel="canonical" href="https://stillgrid.app/learn-swordfish" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content="Swordfish sudoku technique — Stillgrid" />
     <meta property="og:description" content="The three-line X-Wing: three rows, three columns, one candidate pinned. Interactive walkthrough plus a certified example puzzle." />
-    <meta property="og:url" content="https://stillgrid.app/learn/swordfish" />
+    <meta property="og:url" content="https://stillgrid.app/learn-swordfish" />
     <meta property="og:type" content="article" />
     <meta property="og:image" content="https://stillgrid.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -38,7 +38,7 @@
 .sample-meta { text-align: center; color: var(--color-ink-soft); font-size: 0.9rem; }
     </style>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"LearningResource","name":"Swordfish sudoku technique","description":"The three-line X-Wing — interactive walkthrough, the pigeonhole proof, the 2-2-2 form, and a certified example puzzle.","learningResourceType":"Tutorial","educationalLevel":"Advanced","teaches":["Swordfish"],"inLanguage":"en","isAccessibleForFree":true,"url":"https://stillgrid.app/learn/swordfish","publisher":{"@type":"Organization","name":"Stillgrid","url":"https://stillgrid.app"}}
+    {"@context":"https://schema.org","@type":"LearningResource","name":"Swordfish sudoku technique","description":"The three-line X-Wing — interactive walkthrough, the pigeonhole proof, the 2-2-2 form, and a certified example puzzle.","learningResourceType":"Tutorial","educationalLevel":"Advanced","teaches":["Swordfish"],"inLanguage":"en","isAccessibleForFree":true,"url":"https://stillgrid.app/learn-swordfish","publisher":{"@type":"Organization","name":"Stillgrid","url":"https://stillgrid.app"}}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Swordfish technique in sudoku?","acceptedAnswer":{"@type":"Answer","text":"A Swordfish is the three-line version of the X-Wing: one candidate digit is confined, across three rows, to the same three columns (or across three columns to the same three rows). Those three lines must place three copies of the digit — one per crossing line — so the candidate is removed from every other cell of the crossing lines."}},{"@type":"Question","name":"Do all nine Swordfish cells need the candidate?","acceptedAnswer":{"@type":"Answer","text":"No. Each of the three rows only needs the candidate in two or three of the shared columns — the 2-2-2 form is a perfectly good Swordfish, and it's the shape people miss. What matters is that none of the three rows offers the digit outside the three columns."}},{"@type":"Question","name":"How hard is a Swordfish?","acceptedAnswer":{"@type":"Answer","text":"Stillgrid grades Swordfish in the Diabolical tier, alongside XY-Wing — harder than an X-Wing, easier than full chains. The certified sample on this page requires one Swordfish and one XY-Wing to finish."}}]}
@@ -49,12 +49,12 @@
       <a class="brand" href="/">Stillgrid</a>
       <h1>Swordfish</h1>
       <p class="lede">The X-Wing, one size up: three rows, three columns, one candidate pinned across the grid.</p>
-      <p><a class="cta" href="/?v=classic&amp;tier=nightmare">Play hard puzzles</a></p>
+      <p><a class="cta" rel="nofollow" href="/?v=classic&amp;tier=nightmare">Play hard puzzles</a></p>
       <nav class="learn-nav" aria-label="Learn sections">
         <a href="/learn">How to play</a>
-        <a href="/learn/core">Core techniques</a>
-        <a href="/learn/advanced">Advanced</a>
-        <a href="/learn/variants">Variants &amp; sizes</a>
+        <a href="/learn-core">Core techniques</a>
+        <a href="/learn-advanced">Advanced</a>
+        <a href="/learn-variants">Variants &amp; sizes</a>
       </nav>
 
       <h2>The pattern</h2>
@@ -77,7 +77,7 @@
       </ul>
 
       <h2>A puzzle that needs one</h2>
-      <p>Generated and verified by our grader: singles and two naked pairs carry this puzzle a long way — then it takes a <strong>Swordfish</strong> to break through, and an <a href="/learn/xy-wing">XY-Wing</a> to finish. That pair of moves earns it the Diabolical grade.</p>
+      <p>Generated and verified by our grader: singles and two naked pairs carry this puzzle a long way — then it takes a <strong>Swordfish</strong> to break through, and an <a href="/learn-xy-wing">XY-Wing</a> to finish. That pair of moves earns it the Diabolical grade.</p>
       <div class="sample" data-sample-seed="310" data-sample-min-clues="22" data-sample-givens="...7.4..6752.8.....68...3....6...8.12.4.1..6..7......2.....59...8..612.5...8.....">
         <table class="board" role="img" aria-label="A 27-given sudoku graded Diabolical: requires a Swordfish and an XY-Wing."><tbody><tr><td></td><td></td><td></td><td class="bl g">7</td><td></td><td class="g">4</td><td class="bl"></td><td></td><td class="g">6</td></tr><tr><td class="g">7</td><td class="g">5</td><td class="g">2</td><td class="bl"></td><td class="g">8</td><td></td><td class="bl"></td><td></td><td></td></tr><tr><td></td><td class="g">6</td><td class="g">8</td><td class="bl"></td><td></td><td></td><td class="bl g">3</td><td></td><td></td></tr><tr><td class="bt"></td><td class="bt"></td><td class="bt g">6</td><td class="bt bl"></td><td class="bt"></td><td class="bt"></td><td class="bt bl g">8</td><td class="bt"></td><td class="bt g">1</td></tr><tr><td class="g">2</td><td></td><td class="g">4</td><td class="bl"></td><td class="g">1</td><td></td><td class="bl"></td><td class="g">6</td><td></td></tr><tr><td></td><td class="g">7</td><td></td><td class="bl"></td><td></td><td></td><td class="bl"></td><td></td><td class="g">2</td></tr><tr><td class="bt"></td><td class="bt"></td><td class="bt"></td><td class="bt bl"></td><td class="bt"></td><td class="bt g">5</td><td class="bt bl g">9</td><td class="bt"></td><td class="bt"></td></tr><tr><td></td><td class="g">8</td><td></td><td class="bl"></td><td class="g">6</td><td class="g">1</td><td class="bl g">2</td><td></td><td class="g">5</td></tr><tr><td></td><td></td><td></td><td class="bl g">8</td><td></td><td></td><td class="bl"></td><td></td><td></td></tr></tbody></table>
       </div>
@@ -94,8 +94,8 @@
         <p>Stillgrid grades Swordfish in the Diabolical tier, alongside XY-Wing — harder than an X-Wing, easier than full chains. The certified sample on this page requires one Swordfish and one XY-Wing to finish.</p>
       </div>
 
-      <p class="learn-prev"><a href="/learn/xy-wing">← Deep dive: XY-Wing</a></p>
-      <p class="learn-next"><a href="/learn/coloring">Next deep dive: Simple Coloring →</a></p>
+      <p class="learn-prev"><a href="/learn-xy-wing">← Deep dive: XY-Wing</a></p>
+      <p class="learn-next"><a href="/learn-coloring">Next deep dive: Simple Coloring →</a></p>
 
       <h2>Try a variant</h2>
       <div class="variant-row">
@@ -106,7 +106,7 @@
         <a href="/evil-sudoku">Evil Sudoku</a>
         <a href="/killer-sudoku-calculator">Killer Sudoku Calculator</a>
         <a href="/grade">Sudoku Difficulty Grader</a>
-        <a href="/daily">Daily Sudoku Archive</a>
+        <a href="/daily/">Daily Sudoku Archive</a>
       </div>
 
       <footer>

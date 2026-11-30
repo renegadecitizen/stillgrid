@@ -150,9 +150,11 @@ describe("renderDailyPage", () => {
     expect(html).toContain("<title>Daily Classic Sudoku — July 6, 2026 | Stillgrid</title>");
     expect(html).toContain('rel="canonical" href="https://stillgrid.app/daily/classic/2026-07-06"');
     expect(html).toContain('href="/?d=classic&amp;date=2026-07-06"');
+    // Play CTAs are SPA entry URLs, not pages to index.
+    expect(html).toContain('rel="nofollow" href="/?d=classic&amp;date=2026-07-06"');
     expect(html).toContain("tier-nightmare");
     expect(html).toContain('<a href="/learn#naked-single">Naked single</a>');
-    expect(html).toContain('<a href="/learn/xy-wing">XY-Wing</a>');
+    expect(html).toContain('<a href="/learn-xy-wing">XY-Wing</a>');
     // Never leak the solution into the page.
     expect(html).not.toContain("1".repeat(81));
   });
@@ -186,7 +188,7 @@ describe("mergeDailyIntoSitemap", () => {
   it("keeps static entries and appends index + per-date URLs", () => {
     const merged = mergeDailyIntoSitemap(staticXml, TODAY);
     expect(merged).toContain("<loc>https://stillgrid.app/</loc>");
-    expect(merged).toContain("<loc>https://stillgrid.app/daily</loc>");
+    expect(merged).toContain("<loc>https://stillgrid.app/daily/</loc>");
     expect(merged).toContain(`<loc>https://stillgrid.app/daily/classic/${TODAY}</loc>`);
     expect(merged).toContain(`<loc>https://stillgrid.app/daily/killer/${ARCHIVE_START}</loc>`);
     expect(merged.trim().endsWith("</urlset>")).toBe(true);

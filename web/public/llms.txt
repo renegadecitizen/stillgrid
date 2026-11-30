@@ -22,15 +22,15 @@
 
 ## Daily puzzles
 
-- [Daily Sudoku Archive](https://stillgrid.app/daily): Every day's classic and killer daily — the same puzzle for everyone, each page showing the starting grid, its honest difficulty grade, and the exact solving techniques it requires. All past dailies stay playable, free.
+- [Daily Sudoku Archive](https://stillgrid.app/daily/): Every day's classic and killer daily — the same puzzle for everyone, each page showing the starting grid, its honest difficulty grade, and the exact solving techniques it requires. All past dailies stay playable, free.
 
 ## About
 
 - [How to play sudoku](https://stillgrid.app/learn): Rules, pencil-mark notes, and the technique ladder Stillgrid grades difficulty by — singles, pairs, pointing, X-Wing, and beyond.
-- [Sudoku techniques: core](https://stillgrid.app/learn/core): Naked pair, hidden pair, and pointing pair — the Medium-tier techniques.
-- [Sudoku techniques: advanced](https://stillgrid.app/learn/advanced): X-Wing, Swordfish, XY-Wing, and chains — the hardest patterns.
-- [XY-Wing, step by step](https://stillgrid.app/learn/xy-wing): The pivot-and-pincers pattern — interactive walkthrough, the two-case proof, scanning heuristics, and a real puzzle verified to need exactly one XY-Wing.
-- [Swordfish, step by step](https://stillgrid.app/learn/swordfish): The three-line X-Wing — interactive walkthrough, the pigeonhole logic, the 2-2-2 form, and a real puzzle verified to require a Swordfish.
-- [Sudoku variants & sizes](https://stillgrid.app/learn/variants): X-Sudoku, Jigsaw, Killer, and the 6×6/9×9/16×16 boards.
+- [Sudoku techniques: core](https://stillgrid.app/learn-core): Naked pair, hidden pair, and pointing pair — the Medium-tier techniques.
+- [Sudoku techniques: advanced](https://stillgrid.app/learn-advanced): X-Wing, Swordfish, XY-Wing, and chains — the hardest patterns.
+- [XY-Wing, step by step](https://stillgrid.app/learn-xy-wing): The pivot-and-pincers pattern — interactive walkthrough, the two-case proof, scanning heuristics, and a real puzzle verified to need exactly one XY-Wing.
+- [Swordfish, step by step](https://stillgrid.app/learn-swordfish): The three-line X-Wing — interactive walkthrough, the pigeonhole logic, the 2-2-2 form, and a real puzzle verified to require a Swordfish.
+- [Sudoku variants & sizes](https://stillgrid.app/learn-variants): X-Sudoku, Jigsaw, Killer, and the 6×6/9×9/16×16 boards.
 - [Stillgrid home](https://stillgrid.app/): Play any variant, the daily challenge, and track personal bests and streaks.
 - [Privacy](https://stillgrid.app/privacy): No accounts and no tracking beyond privacy-friendly aggregate analytics; all game state stays in your browser.

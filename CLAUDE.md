@@ -40,7 +40,7 @@ Open http://localhost:5173. No API server to run — the engine is in the page.
 - Hosted on **Cloudflare Pages** (free). GitHub Actions builds and uploads via `.github/workflows/deploy.yml`; Cloudflare's own build system is not used, so the Rust/Node toolchain stays pinned and reproducible.
 - DNS: Cloudflare → Pages. `stillgrid.app` is the canonical domain. Full setup and the cutover steps are in `DEPLOY.md`.
 - **The daily archive is rebuilt by a scheduled workflow** (00:10 UTC). It grows by two pages a day; without the rebuild the newest day would 404. A failed run just means the site serves yesterday's build.
-- Routing that Express used to do lives in `web/public/_redirects` (the `/learn/*` rewrites; `/api/*` → 410) and `web/public/_headers` (Cache-Control). Extensionless URLs and `404.html` are handled by Pages natively.
+- Routing that Express used to do lives in `web/public/_redirects` (legacy `/learn/*` → `/learn-*` 301s; `/api/*` → 410) and `web/public/_headers` (Cache-Control). Extensionless URLs and `404.html` are handled by Pages natively.
 - Previously: Render Starter, $7/month, retired 2026-08-19.
 
 ## Engine architecture
@@ -61,7 +61,7 @@ Open http://localhost:5173. No API server to run — the engine is in the page.
 ## Server architecture
 
 - `web/src/engine/api.ts` — in-browser replacements for the old endpoints. `gradePuzzle()` accepts a bare puzzle string for classic and the JSON payload form for variants, matching the CLI contract.
-- Routing is now static config, not code: `web/public/_redirects` + `_headers`. Landing pages resolve from their `.html` files automatically; only `/learn/*` needs explicit rewrites because the URL and filename differ.
+- Routing is now static config, not code: `web/public/_redirects` + `_headers`. Landing pages resolve from their `.html` files automatically; `/learn-*` and `/daily/` are the canonical URLs; legacy `/learn/*` paths 301 to them (a 200 rewrite to `x.html` is served by Pages as a 308, which looped against the old canonicals).
 - Daily challenge uses `dailySeed(date, kind)` → deterministic per-date seed. Server-side has no DB — every request spawns the generator. Dailies are cached in-memory (`getDaily` promise cache, 512 cap, failures evicted) since they're immutable per date.
 - **Daily archive (2026-07-07, growth Phase 3).** Server-rendered `/daily` index + `/daily/{classic,killer}/YYYY-MM-DD` pages (render logic in `web/scripts/daily-pages.ts` — pure functions; now run at build time rather than per request). Window: `ARCHIVE_START` (2026-05-08) → today (UTC); outside → 404. Pages show the givens grid (killer cages drawn), tier badge, and the grader's technique breakdown with `/learn` links; play CTA uses the `/?d=<kind>&date=` deep link. `/sitemap.xml` is generated at build time: the static file (`web/public/sitemap.xml`, still the editable source of truth) + injected daily URLs (`lastmod` = the date). Two new URLs/day, picked up by the nightly rebuild.
 - `gradePuzzle()` accepts optional `variant` (`GRADE_VARIANTS` allowlist: classic|xsudoku; jigsaw/killer 400 — their layouts don't fit a digit string). Backs the `/grade` tool.

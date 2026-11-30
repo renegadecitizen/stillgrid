@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#FAF7F2" />
     <title>Forcing chains sudoku — solve the hardest grids without guessing | Stillgrid</title>
     <meta name="description" content="Learn forcing chains: assume a cell's two candidates in turn, follow each to its conclusion, and eliminate what both agree on. Interactive walkthrough, the no-guessing proof, and a certified puzzle that needs exactly one." />
-    <link rel="canonical" href="https://stillgrid.app/learn/forcing-chains" />
+    <link rel="canonical" href="https://stillgrid.app/learn-forcing-chains" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content="Forcing chains — Stillgrid" />
     <meta property="og:description" content="Assume, follow, and compare: the technique that cracks evil sudoku without a single guess. Interactive walkthrough plus a certified example." />
-    <meta property="og:url" content="https://stillgrid.app/learn/forcing-chains" />
+    <meta property="og:url" content="https://stillgrid.app/learn-forcing-chains" />
     <meta property="og:type" content="article" />
     <meta property="og:image" content="https://stillgrid.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -38,7 +38,7 @@
 .sample-meta { text-align: center; color: var(--color-ink-soft); font-size: 0.9rem; }
     </style>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"LearningResource","name":"Forcing chains in sudoku","description":"Assume a bivalue cell's two candidates in turn, follow each to its conclusion, and eliminate what both agree on — a proof, not a guess. Interactive walkthrough plus a certified example puzzle.","learningResourceType":"Tutorial","educationalLevel":"Advanced","teaches":["Forcing chain"],"inLanguage":"en","isAccessibleForFree":true,"url":"https://stillgrid.app/learn/forcing-chains","publisher":{"@type":"Organization","name":"Stillgrid","url":"https://stillgrid.app"}}
+    {"@context":"https://schema.org","@type":"LearningResource","name":"Forcing chains in sudoku","description":"Assume a bivalue cell's two candidates in turn, follow each to its conclusion, and eliminate what both agree on — a proof, not a guess. Interactive walkthrough plus a certified example puzzle.","learningResourceType":"Tutorial","educationalLevel":"Advanced","teaches":["Forcing chain"],"inLanguage":"en","isAccessibleForFree":true,"url":"https://stillgrid.app/learn-forcing-chains","publisher":{"@type":"Organization","name":"Stillgrid","url":"https://stillgrid.app"}}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a forcing chain in sudoku?","acceptedAnswer":{"@type":"Answer","text":"A forcing chain starts from one cell that has just two candidates. You assume the first candidate and follow the ripple of forced placements it causes, then do the same for the second. Any elimination both assumptions produce is certain — it holds no matter which candidate is true — so you can make it without ever guessing."}},{"@type":"Question","name":"Is a forcing chain the same as guessing?","acceptedAnswer":{"@type":"Answer","text":"No. A guess keeps one assumption and hopes it holds. A forcing chain tries both of a cell's candidates and acts only on what they agree about, so the conclusion is proven either way. It is bookkeeping, not trial and error — nothing is ever left standing on an unverified guess."}},{"@type":"Question","name":"How hard is a puzzle that needs a forcing chain?","acceptedAnswer":{"@type":"Answer","text":"Stillgrid grades forcing chains in the Nightmare tier, the top of the ladder — the same beast other sites call evil or extreme. A grid only earns it when simpler techniques, up through coloring, provably run out before the chain. The certified sample on this page is pure: singles solve all of it except one forcing chain."}}]}
@@ -49,12 +49,12 @@
       <a class="brand" href="/">Stillgrid</a>
       <h1>Forcing chains</h1>
       <p class="lede">The technique that cracks the hardest grids — and does it without a single guess.</p>
-      <p><a class="cta" href="/?v=classic&amp;tier=nightmare">Play evil sudoku</a></p>
+      <p><a class="cta" rel="nofollow" href="/?v=classic&amp;tier=nightmare">Play evil sudoku</a></p>
       <nav class="learn-nav" aria-label="Learn sections">
         <a href="/learn">How to play</a>
-        <a href="/learn/core">Core techniques</a>
-        <a href="/learn/advanced">Advanced</a>
-        <a href="/learn/variants">Variants &amp; sizes</a>
+        <a href="/learn-core">Core techniques</a>
+        <a href="/learn-advanced">Advanced</a>
+        <a href="/learn-variants">Variants &amp; sizes</a>
       </nav>
 
       <h2>The idea</h2>
@@ -96,8 +96,8 @@
         <p>Stillgrid grades forcing chains in the Nightmare tier, the top of the ladder — the same beast other sites call evil or extreme. A grid only earns it when simpler techniques, up through coloring, provably run out before the chain. The certified sample on this page is pure: singles solve all of it except one forcing chain.</p>
       </div>
 
-      <p class="learn-prev"><a href="/learn/coloring">← Deep dive: Simple Coloring</a></p>
-      <p class="learn-next"><a href="/learn/advanced">Back to Advanced techniques →</a></p>
+      <p class="learn-prev"><a href="/learn-coloring">← Deep dive: Simple Coloring</a></p>
+      <p class="learn-next"><a href="/learn-advanced">Back to Advanced techniques →</a></p>
 
       <h2>Try a variant</h2>
       <div class="variant-row">
@@ -108,7 +108,7 @@
         <a href="/evil-sudoku">Evil Sudoku</a>
         <a href="/killer-sudoku-calculator">Killer Sudoku Calculator</a>
         <a href="/grade">Sudoku Difficulty Grader</a>
-        <a href="/daily">Daily Sudoku Archive</a>
+        <a href="/daily/">Daily Sudoku Archive</a>
       </div>
 
       <footer>

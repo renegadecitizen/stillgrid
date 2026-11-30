@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#FAF7F2" />
     <title>XY-Wing sudoku technique — how it works, with examples | Stillgrid</title>
     <meta name="description" content="Learn the XY-Wing: a pivot and two pincers that force an elimination. Interactive step-by-step walkthrough, why the logic works, how to scan for one, and a real puzzle that provably needs exactly one XY-Wing." />
-    <link rel="canonical" href="https://stillgrid.app/learn/xy-wing" />
+    <link rel="canonical" href="https://stillgrid.app/learn-xy-wing" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content="XY-Wing sudoku technique — Stillgrid" />
     <meta property="og:description" content="A pivot, two pincers, one forced elimination. Interactive walkthrough plus a real puzzle that provably needs exactly one XY-Wing." />
-    <meta property="og:url" content="https://stillgrid.app/learn/xy-wing" />
+    <meta property="og:url" content="https://stillgrid.app/learn-xy-wing" />
     <meta property="og:type" content="article" />
     <meta property="og:image" content="https://stillgrid.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -38,7 +38,7 @@
 .sample-meta { text-align: center; color: var(--color-ink-soft); font-size: 0.9rem; }
     </style>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"LearningResource","name":"XY-Wing sudoku technique","description":"A pivot and two pincers that force an elimination — interactive walkthrough, the two-case proof, scanning heuristics, and a certified example puzzle.","learningResourceType":"Tutorial","educationalLevel":"Advanced","teaches":["XY-Wing"],"inLanguage":"en","isAccessibleForFree":true,"url":"https://stillgrid.app/learn/xy-wing","publisher":{"@type":"Organization","name":"Stillgrid","url":"https://stillgrid.app"}}
+    {"@context":"https://schema.org","@type":"LearningResource","name":"XY-Wing sudoku technique","description":"A pivot and two pincers that force an elimination — interactive walkthrough, the two-case proof, scanning heuristics, and a certified example puzzle.","learningResourceType":"Tutorial","educationalLevel":"Advanced","teaches":["XY-Wing"],"inLanguage":"en","isAccessibleForFree":true,"url":"https://stillgrid.app/learn-xy-wing","publisher":{"@type":"Organization","name":"Stillgrid","url":"https://stillgrid.app"}}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the XY-Wing technique in sudoku?","acceptedAnswer":{"@type":"Answer","text":"An XY-Wing is a three-cell pattern: a pivot holding exactly two candidates, X and Y, and two pincers the pivot sees — one holding X and Z, the other Y and Z. Whichever value the pivot takes, one of the pincers is forced to be Z. So any cell that sees both pincers can never be Z, and Z is removed from it."}},{"@type":"Question","name":"How hard is XY-Wing?","acceptedAnswer":{"@type":"Answer","text":"On Stillgrid's technique ladder the XY-Wing sits in the Diabolical tier — above X-Wing, below full chains. Puzzles that require one are uncommon among generated grids; the sample on this page provably needs exactly one XY-Wing and nothing harder."}},{"@type":"Question","name":"Does the eliminated cell need to see the pivot?","acceptedAnswer":{"@type":"Answer","text":"No — that's the classic mistake. The elimination applies to any cell that sees both pincers; whether it sees the pivot is irrelevant. In practice victims often sit near the pivot, but the rule to check is only: does this cell share a unit with each pincer?"}}]}
@@ -49,12 +49,12 @@
       <a class="brand" href="/">Stillgrid</a>
       <h1>XY-Wing</h1>
       <p class="lede">A pivot, two pincers, and one forced elimination — the smallest chain in sudoku.</p>
-      <p><a class="cta" href="/?v=classic&amp;tier=nightmare">Play hard puzzles</a></p>
+      <p><a class="cta" rel="nofollow" href="/?v=classic&amp;tier=nightmare">Play hard puzzles</a></p>
       <nav class="learn-nav" aria-label="Learn sections">
         <a href="/learn">How to play</a>
-        <a href="/learn/core">Core techniques</a>
-        <a href="/learn/advanced">Advanced</a>
-        <a href="/learn/variants">Variants &amp; sizes</a>
+        <a href="/learn-core">Core techniques</a>
+        <a href="/learn-advanced">Advanced</a>
+        <a href="/learn-variants">Variants &amp; sizes</a>
       </nav>
 
       <h2>The pattern</h2>
@@ -92,8 +92,8 @@
         <p>No — that's the classic mistake. The elimination applies to any cell that sees both pincers; whether it sees the pivot is irrelevant. In practice victims often sit near the pivot, but the rule to check is only: does this cell share a unit with each pincer?</p>
       </div>
 
-      <p class="learn-prev"><a href="/learn/advanced">← Advanced techniques</a></p>
-      <p class="learn-next"><a href="/learn/swordfish">Next deep dive: Swordfish →</a></p>
+      <p class="learn-prev"><a href="/learn-advanced">← Advanced techniques</a></p>
+      <p class="learn-next"><a href="/learn-swordfish">Next deep dive: Swordfish →</a></p>
 
       <h2>Try a variant</h2>
       <div class="variant-row">
@@ -104,7 +104,7 @@
         <a href="/evil-sudoku">Evil Sudoku</a>
         <a href="/killer-sudoku-calculator">Killer Sudoku Calculator</a>
         <a href="/grade">Sudoku Difficulty Grader</a>
-        <a href="/daily">Daily Sudoku Archive</a>
+        <a href="/daily/">Daily Sudoku Archive</a>
       </div>
 
       <footer>

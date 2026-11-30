@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#FAF7F2" />
     <title>Simple Coloring sudoku technique — how it works, with examples | Stillgrid</title>
     <meta name="description" content="Learn simple coloring: colour a chain of strong links in two colours, then remove the digit from any cell that sees both. Interactive walkthrough, the parity proof, how to scan for one, and a real puzzle that provably needs a coloring move." />
-    <link rel="canonical" href="https://stillgrid.app/learn/coloring" />
+    <link rel="canonical" href="https://stillgrid.app/learn-coloring" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content="Simple Coloring sudoku technique — Stillgrid" />
     <meta property="og:description" content="One digit, a chain of strong links, two colours — every cell that sees both loses the digit. Interactive walkthrough plus a real puzzle that provably needs a coloring move." />
-    <meta property="og:url" content="https://stillgrid.app/learn/coloring" />
+    <meta property="og:url" content="https://stillgrid.app/learn-coloring" />
     <meta property="og:type" content="article" />
     <meta property="og:image" content="https://stillgrid.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -38,7 +38,7 @@
 .sample-meta { text-align: center; color: var(--color-ink-soft); font-size: 0.9rem; }
     </style>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"LearningResource","name":"Simple Coloring sudoku technique","description":"Colour a single digit's strong links in two alternating colours, then eliminate the digit from any cell that sees both — interactive walkthrough, the parity proof, scanning heuristics, and a certified example puzzle.","learningResourceType":"Tutorial","educationalLevel":"Advanced","teaches":["Simple Coloring"],"inLanguage":"en","isAccessibleForFree":true,"url":"https://stillgrid.app/learn/coloring","publisher":{"@type":"Organization","name":"Stillgrid","url":"https://stillgrid.app"}}
+    {"@context":"https://schema.org","@type":"LearningResource","name":"Simple Coloring sudoku technique","description":"Colour a single digit's strong links in two alternating colours, then eliminate the digit from any cell that sees both — interactive walkthrough, the parity proof, scanning heuristics, and a certified example puzzle.","learningResourceType":"Tutorial","educationalLevel":"Advanced","teaches":["Simple Coloring"],"inLanguage":"en","isAccessibleForFree":true,"url":"https://stillgrid.app/learn-coloring","publisher":{"@type":"Organization","name":"Stillgrid","url":"https://stillgrid.app"}}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is simple coloring in sudoku?","acceptedAnswer":{"@type":"Answer","text":"Simple coloring works on one digit at a time. Wherever a unit has only two candidate cells for that digit, the two cells are strongly linked — exactly one of them holds the digit. You colour along these links in two alternating colours, so one colour is the true set of that digit and the other is empty. Then two rules eliminate: any cell that sees both colours can never hold the digit, and any colour that appears twice inside one unit is false outright, making the other colour true."}},{"@type":"Question","name":"Do I have to guess which colour is the right one?","acceptedAnswer":{"@type":"Answer","text":"No — and that is the whole point. You never decide which colour is the true digit. Both eliminations hold in either case: a cell that sees both colours loses the digit no matter which colour wins, and a colour that repeats inside a single unit is impossible on its own. Coloring is deduction, not trial and error."}},{"@type":"Question","name":"How hard is simple coloring?","acceptedAnswer":{"@type":"Answer","text":"Stillgrid grades coloring in the Nightmare tier — the top of the technique ladder, alongside forcing chains and ALS moves. Puzzles that genuinely require it are rare among generated grids; the sample on this page provably needs exactly one coloring move and nothing harder."}}]}
@@ -49,12 +49,12 @@
       <a class="brand" href="/">Stillgrid</a>
       <h1>Simple Coloring</h1>
       <p class="lede">One digit, a chain of strong links, two colours — and every cell that sees both loses the digit.</p>
-      <p><a class="cta" href="/?v=classic&amp;tier=nightmare">Play hard puzzles</a></p>
+      <p><a class="cta" rel="nofollow" href="/?v=classic&amp;tier=nightmare">Play hard puzzles</a></p>
       <nav class="learn-nav" aria-label="Learn sections">
         <a href="/learn">How to play</a>
-        <a href="/learn/core">Core techniques</a>
-        <a href="/learn/advanced">Advanced</a>
-        <a href="/learn/variants">Variants &amp; sizes</a>
+        <a href="/learn-core">Core techniques</a>
+        <a href="/learn-advanced">Advanced</a>
+        <a href="/learn-variants">Variants &amp; sizes</a>
       </nav>
 
       <h2>The pattern</h2>
@@ -94,8 +94,8 @@
         <p>Stillgrid grades coloring in the Nightmare tier — the top of the technique ladder, alongside forcing chains and ALS moves. Puzzles that genuinely require it are rare among generated grids; the sample on this page provably needs exactly one coloring move and nothing harder.</p>
       </div>
 
-      <p class="learn-prev"><a href="/learn/swordfish">← Deep dive: Swordfish</a></p>
-      <p class="learn-next"><a href="/learn/forcing-chains">Next deep dive: Forcing chains →</a></p>
+      <p class="learn-prev"><a href="/learn-swordfish">← Deep dive: Swordfish</a></p>
+      <p class="learn-next"><a href="/learn-forcing-chains">Next deep dive: Forcing chains →</a></p>
 
       <h2>Try a variant</h2>
       <div class="variant-row">
@@ -106,7 +106,7 @@
         <a href="/evil-sudoku">Evil Sudoku</a>
         <a href="/killer-sudoku-calculator">Killer Sudoku Calculator</a>
         <a href="/grade">Sudoku Difficulty Grader</a>
-        <a href="/daily">Daily Sudoku Archive</a>
+        <a href="/daily/">Daily Sudoku Archive</a>
       </div>
 
       <footer>
