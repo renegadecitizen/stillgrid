@@ -36,15 +36,15 @@ describe("grade page ladder links", () => {
     for (const href of [
       "/learn#naked-single",
       "/learn#hidden-single",
-      "/learn/core#naked-pair",
-      "/learn/core#hidden-pair",
-      "/learn/core#pointing-pair",
-      "/learn/advanced#x-wing",
-      "/learn/advanced#swordfish",
-      "/learn/swordfish",
-      "/learn/xy-wing",
-      "/learn/coloring",
-      "/learn/forcing-chains",
+      "/learn-core#naked-pair",
+      "/learn-core#hidden-pair",
+      "/learn-core#pointing-pair",
+      "/learn-advanced#x-wing",
+      "/learn-advanced#swordfish",
+      "/learn-swordfish",
+      "/learn-xy-wing",
+      "/learn-coloring",
+      "/learn-forcing-chains",
     ]) {
       expect(page).toContain(`href="${href}"`);
     }
@@ -64,7 +64,7 @@ describe("grade page ladder links", () => {
       expect(src, `#${id}`).toContain(`id="${id}"`);
     }
     // The Diabolical families link to whole deep pages, not anchors.
-    expect(learnXyWing).toContain('rel="canonical" href="https://stillgrid.app/learn/xy-wing"');
-    expect(learnSwordfish).toContain('rel="canonical" href="https://stillgrid.app/learn/swordfish"');
+    expect(learnXyWing).toContain('rel="canonical" href="https://stillgrid.app/learn-xy-wing"');
+    expect(learnSwordfish).toContain('rel="canonical" href="https://stillgrid.app/learn-swordfish"');
   });
 });

@@ -26,21 +26,26 @@ function rules(): Array<[string, string, string]> {
 }
 
 describe("_redirects", () => {
-  it("rewrites every /learn/* URL to a file that exists", () => {
+  it("301s every legacy /learn/* URL to its canonical /learn-* page", () => {
     const learn = rules().filter(([from]) => from.startsWith("/learn/"));
     expect(learn.length).toBe(7);
 
     for (const [from, to, status] of learn) {
-      // 200 = rewrite. A 301 here would change the URL crawlers already
-      // indexed, which is the whole reason these are rewrites.
-      expect(status, `${from} should be a rewrite, not a redirect`).toBe("200");
-      const file = resolve(WEB, "public", to.replace(/^\//, ""));
-      const built = resolve(WEB, to.replace(/^\//, ""));
-      expect(
-        existsSync(file) || existsSync(built),
-        `${from} → ${to}, but ${to} does not exist`,
-      ).toBe(true);
+      // Not a 200 rewrite: Pages turns a rewrite to x.html into a 308 to /x,
+      // which looped against the page's canonical. See the note in _redirects.
+      expect(status, `${from} should be a permanent redirect`).toBe("301");
+      expect(to).toBe(from.replace("/learn/", "/learn-"));
+      expect(existsSync(resolve(WEB, `${to.slice(1)}.html`)), `${to}.html missing`).toBe(true);
     }
+  });
+
+  it("no published page declares a redirecting URL as canonical", () => {
+    for (const slug of ["core", "advanced", "variants", "xy-wing", "swordfish", "coloring", "forcing-chains"]) {
+      const html = readFileSync(resolve(WEB, `learn-${slug}.html`), "utf8");
+      expect(html).toContain(`rel="canonical" href="https://stillgrid.app/learn-${slug}"`);
+    }
+    const sitemap = readFileSync(resolve(WEB, "public/sitemap.xml"), "utf8");
+    expect(sitemap).not.toMatch(/stillgrid\.app\/learn\//);
   });
 
   it("covers exactly the learn subpages the old server routed", () => {

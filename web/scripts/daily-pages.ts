@@ -103,22 +103,22 @@ export const TECH_FAMILIES: readonly TechFamily[] = [
     label: "Naked pair",
     keys: ["NakedPairRow", "NakedPairCol", "NakedPairBox", "NakedPairDiag", "NakedPairCage"],
     tier: 2,
-    href: "/learn/core#naked-pair",
+    href: "/learn-core#naked-pair",
   },
   {
     label: "Hidden pair",
     keys: ["HiddenPairRow", "HiddenPairCol", "HiddenPairBox", "HiddenPairDiag", "HiddenPairCage"],
     tier: 2,
-    href: "/learn/core#hidden-pair",
+    href: "/learn-core#hidden-pair",
   },
-  { label: "Pointing pair", keys: ["PointingPair"], tier: 2, href: "/learn/core#pointing-pair" },
+  { label: "Pointing pair", keys: ["PointingPair"], tier: 2, href: "/learn-core#pointing-pair" },
   { label: "Cage combinations", keys: ["CageCombo"], tier: 2, href: "/killer-sudoku-calculator" },
-  { label: "X-Wing", keys: ["XWingRow", "XWingCol"], tier: 3, href: "/learn/advanced#x-wing" },
-  { label: "Swordfish", keys: ["SwordfishRow", "SwordfishCol"], tier: 4, href: "/learn/swordfish" },
-  { label: "XY-Wing", keys: ["XYWing"], tier: 4, href: "/learn/xy-wing" },
-  { label: "Coloring", keys: ["Coloring"], tier: 5, href: "/learn/coloring" },
-  { label: "Forcing chain", keys: ["ForcingChain"], tier: 5, href: "/learn/forcing-chains" },
-  { label: "Almost Locked Set", keys: ["Als"], tier: 5, href: "/learn/advanced#swordfish" },
+  { label: "X-Wing", keys: ["XWingRow", "XWingCol"], tier: 3, href: "/learn-advanced#x-wing" },
+  { label: "Swordfish", keys: ["SwordfishRow", "SwordfishCol"], tier: 4, href: "/learn-swordfish" },
+  { label: "XY-Wing", keys: ["XYWing"], tier: 4, href: "/learn-xy-wing" },
+  { label: "Coloring", keys: ["Coloring"], tier: 5, href: "/learn-coloring" },
+  { label: "Forcing chain", keys: ["ForcingChain"], tier: 5, href: "/learn-forcing-chains" },
+  { label: "Almost Locked Set", keys: ["Als"], tier: 5, href: "/learn-advanced#swordfish" },
 ];
 
 export interface TechLine {
@@ -277,7 +277,7 @@ function pageShell(opts: {
       <a class="brand" href="/">Stillgrid</a>
 ${opts.body}
       <footer>
-        <a href="/">Stillgrid home</a> · <a href="/daily">Daily archive</a> · sudoku, the quiet way
+        <a href="/">Stillgrid home</a> · <a href="/daily/">Daily archive</a> · sudoku, the quiet way
       </footer>
     </main>
   </body>
@@ -393,7 +393,7 @@ export function renderDailyPage(kind: DailyKind, data: DailyData, today: string)
 
       <nav class="day-nav" aria-label="Adjacent days">
         ${prevLink}
-        <a href="/daily">Full archive</a>
+        <a href="/daily/">Full archive</a>
         ${nextLink}
       </nav>
 
@@ -496,7 +496,7 @@ export function renderArchiveIndex(today: string): string {
   return pageShell({
     title: "Daily Sudoku Archive — every day's classic & killer | Stillgrid",
     description,
-    canonicalPath: "/daily",
+    canonicalPath: "/daily/",
     jsonLd,
     body,
   });
@@ -509,7 +509,7 @@ export function renderArchiveIndex(today: string): string {
 // hand-maintained pages; daily URLs grow forward without a deploy.
 export function mergeDailyIntoSitemap(staticXml: string, today: string): string {
   const urls: string[] = [
-    `  <url>\n    <loc>${ORIGIN}/daily</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>`,
+    `  <url>\n    <loc>${ORIGIN}/daily/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>`,
   ];
   for (const d of archiveDates(today)) {
     for (const kind of DAILY_KINDS) {
