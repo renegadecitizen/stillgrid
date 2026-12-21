@@ -21,6 +21,8 @@ Sources: Google Search Console (`sc-domain:stillgrid.app`) and Umami (free share
 | 9 | 2026-11-16 | 49 | 6 | 16.2 | 74 | 60 | Deploy still disabled (13 days of 404s); visitors +76%, mostly direct to `/` |
 | 10 | 2026-11-23 | 72 | 7 | 29.1 | 80 | 60 | Deploy still disabled (20 days); impressions +47%, almost all /learn-xy-wing @65 |
 | 11 | 2026-11-30 | 75 | 9 | 34.1 | 156 | 127 | Deploy healthy again; Umami ×2 is bots (SG + US datacenters, ~82 visitors), real ≈45. Canonical loop fixed on branch |
+| 12 | 2026-12-07 | 92 | 21 | 32.3 | 621 | 586 | Canonical fix live (PR #3, 11-30); branded clicks ×2.3; Umami ×4 is bots (561 Chrome/laptop), real ≈25 |
+| 13 | 2026-12-21 | 90 | 32 | 24.6 | 367 | 323 | Branded clicks +52%; 3 `/learn-*` indexed; per-date pages now "unknown to Google"; bot wave fading from 12-19 |
 
 \* pass-1 Umami numbers include pre-fix self-test junk.
 
@@ -29,9 +31,9 @@ Sources: Google Search Console (`sc-domain:stillgrid.app`) and Umami (free share
 Carried forward each pass until the gate resolves.
 
 - **M1 gate** — are wave-one pages indexed and impressions trending up? *Status: PASS since pass 2.*
-- **Per-date daily pages** are the thin-page canary. If they sit "Discovered – currently not indexed" for several consecutive weeks, noindex per-date pages (keep the `/daily` index). *Status: HOLD (pass 11: canary readable again. 11-25 classic + 11-20 killer are 200 and "Discovered – currently not indexed" — 1st clean week since the archive was restored; watch for 2–3 more before noindexing) (pass 10: still broken, 3rd week. 11-18 and 11-13 sampled pages are 404 and "Unknown to Google") (pass 9: canary still broken. Both sampled pages are 404 and "Unknown to Google" because the archive has been frozen at 11-03 for 13 days) (pass 8: 3rd consecutive pass, but 11-04+ pages now 404 because the nightly rebuild stopped, so the canary is broken this week) (pass 7: 2nd consecutive pass with recent per-date pages "Discovered – not indexed"; still on hold) — they indexed and ranked through pass 5, but since the 08-16 cliff recent ones sit "Discovered – currently not indexed" / unknown. Don't extend the backfill or noindex until the cliff is explained.*
-- **More `/learn` technique pages** (ALS, etc.) only if the previously shipped one indexes. *Status: HOLD — pass 11: loop fix on branch `fix/canonical-redirect-loop`; recheck indexation 1–2 weeks after it ships. Before: forcing-chains indexed after the 08-03 resubmit, but since the Pages migration every `/learn/*` URL 308s to `/learn-*` while its canonical points back at `/learn/*` (loop). Fix that before adding pages. Pass 11: loop still live (6th pass).*
-- **A dedicated `/kakuro-combinations` page** only if kakuro-family impressions appear in GSC. *Status: GATED — zero kakuro impressions across 5 passes.*
+- **Per-date daily pages** are the thin-page canary. If they sit "Discovered – currently not indexed" for several consecutive weeks, noindex per-date pages (keep the `/daily` index). *Status: **NOINDEX RECOMMENDED** (pass 13: 4 weeks post-restore, 3rd consecutive pass. 12-16 classic + 12-11 killer are 200 + self-canonical but **"URL is unknown to Google"**, even though the sitemap (467 URLs, downloaded 12-17) lists them — Google is not even queueing them) (pass 12: week 2 post-restore — 12-02 classic + 11-27 killer are 200, self-canonical, "Discovered – currently not indexed", never crawled; 1–2 more weeks before noindexing) (pass 11: canary readable again. 11-25 classic + 11-20 killer are 200 and "Discovered – currently not indexed" — 1st clean week since the archive was restored; watch for 2–3 more before noindexing) (pass 10: still broken, 3rd week. 11-18 and 11-13 sampled pages are 404 and "Unknown to Google") (pass 9: canary still broken. Both sampled pages are 404 and "Unknown to Google" because the archive has been frozen at 11-03 for 13 days) (pass 8: 3rd consecutive pass, but 11-04+ pages now 404 because the nightly rebuild stopped, so the canary is broken this week) (pass 7: 2nd consecutive pass with recent per-date pages "Discovered – not indexed"; still on hold) — they indexed and ranked through pass 5, but since the 08-16 cliff recent ones sit "Discovered – currently not indexed" / unknown. Don't extend the backfill or noindex until the cliff is explained.*
+- **More `/learn` technique pages** (ALS, etc.) only if the previously shipped one indexes. *Status: **INDEXATION MET, RANK WEAK** — pass 13: `/learn-xy-wing` (crawled 12-05), `/learn-swordfish` (12-14), `/learn-coloring` (12-16) all "Submitted and indexed"; `/learn-forcing-chains` still "Alternate page with proper canonical" from a pre-fix 11-23 crawl (live page is self-canonical). Ranks: xy-wing @58, coloring @36, swordfish @20. The gate condition is met; one more page is allowed but is unlikely to rank. Pass 12: loop fix SHIPPED 11-30 (PR #3). `/learn/*` now 301 → `/learn-*`, which self-canonicalise; `/learn-xy-wing` indexed (crawled 12-05). Gate now hinges on rank, not indexation: xy-wing family sits @57–80. Recheck `/learn-swordfish` + coverage of all `/learn-*` next pass. Pass 11: loop fix on branch `fix/canonical-redirect-loop`; recheck indexation 1–2 weeks after it ships. Before: forcing-chains indexed after the 08-03 resubmit, but since the Pages migration every `/learn/*` URL 308s to `/learn-*` while its canonical points back at `/learn/*` (loop). Fix that before adding pages. Pass 11: loop still live (6th pass).*
+- **A dedicated `/kakuro-combinations` page** only if kakuro-family impressions appear in GSC. *Status: GATED — zero kakuro impressions (rechecked pass 13).*
 - **Referral watch** — fmhy.net (largest potential single source in the plan; flag prominently if it appears), uneed.best, github.com, search engines.
 
 ## Process lessons
@@ -44,6 +46,75 @@ Carried forward each pass until the gate resolves.
 - **The GSC MCP credentials can expire mid-session.** In pass 5, reads worked early and then both `submit_sitemap` and `get_sitemaps` failed with "Authentication failed". The MCP's `reauthenticate` tool (interactive browser login) restores it. Write scope is untested, not known-absent.
 
 ---
+
+## Pass 13 — 2026-12-21
+
+*14 days after pass 12 (no 12-14 pass ran). No commits since 11-30 (`9f181e4`) → next inactivity auto-disable still ≈ **2027-01-29**. Pass 12's entry is also still uncommitted in this file.*
+
+**Deploy healthy:** `deploy` = active; scheduled runs succeeded daily 12-14..12-21. Curl 12-21: sitemap 475 `<loc>`, newest 12-21; per-date 12-11/12-16/12-21 all 200. GSC sitemap: Valid, 467 URLs, 0 errors, downloaded 12-17 → no resubmit. Every canary 200 page is self-canonical; `/learn/xy-wing`, `/learn/swordfish` 301 → `/learn-*`; `/daily` 308 → `/daily/`.
+
+**GSC 28d (11-23..12-21, settled through 12-19): 90 impressions / 32 clicks / avg position 24.6** (pass 12: 92 / 21 / 32.3). Impressions flat, **clicks +52%**, all on branded `/` (57 impr @1.8). Still the post-cliff floor (0–8 impr/day). Pages: /classic 26 @6.2, /learn-xy-wing 23 @58, /privacy 22, **/learn 21 @4.7** (pass 12: 5), calculator 12 @38, /daily/ 11 @8.7, /learn-coloring 7 @36, /learn-swordfish 5 @20, /jigsaw 3, /killer 2, /learn-variants 2. Queries (only 17% of impressions are attributed): xy-wing family 11 @52–63, "killer sudoku calculator" 2 @84.5, "sudoku cages" 1 @91, **new: "sudoku archive" 1 @26** (daily family). **Zero hexadoku/16x16, evil, grader, kakuro.**
+
+**Indexation (inspected 12-21; curl 12-21):**
+
+| URL | Coverage | Last crawl | Live |
+|---|---|---|---|
+| /killer-sudoku-calculator | Indexed | 12-16 | 200 |
+| /sudoku-16x16 | Indexed | 10-02 | 200 |
+| /grade | Indexed | 11-06 | 200 |
+| /evil-sudoku | Indexed | 12-14 | 200 |
+| /daily/ | Indexed | **12-20** | 200 |
+| /learn-xy-wing | Indexed | 12-05 | 200 |
+| /learn-swordfish | **Indexed (new)** | 12-14 | 200 |
+| /learn-coloring | **Indexed** | 12-16 | 200 |
+| /learn-forcing-chains | Alternate w/ proper canonical | 11-23 (pre-fix) | 200, self-canonical |
+| /daily, /learn/xy-wing, /learn/swordfish | Page with redirect | 12-02 / 11-15 / 12-05 | 308 / 301 / 301 |
+| /daily/classic/2026-12-16 | **Unknown to Google** | never | 200 |
+| /daily/killer/2026-12-11 | **Unknown to Google** | never | 200 |
+
+No regressions on the main pages. The `/learn` consolidation worked. Per-date pages got worse: last pass they were "Discovered", now Google doesn't know the new ones exist, even though they are in the sitemap.
+
+**Umami 7d (12-14..12-21): 367 pageviews / 323 visitors / 339 visits** vs prior 7d (12-07..12-14) 727 / 550 / 567 → pv −50%, visitors −41%. **Bot wave peaked and is fading:** pv/day 24, 66, 88, 71, 63, then **25, 24** on 12-19/12-20. Fingerprint unchanged: SG 136, US 125, CN 38; laptop 300 of 323; Chrome 310. `/` takes 253 pv; the rest is the one-each crawl of per-date pages. **Real traffic ≈ 25 visitors** (mobile 18 + a handful of non-Chrome), flat on pass 12. Referrers 7d: google 9, bing 2, chatgpt 1, github 1. Since 08-04: google 48, bing 17, chatgpt 14, ddg 7, github 6, yahoo 5, ecosia 3, uneed 2, yandex 2, google.co.uk 2, **fmhy.net 1 (unchanged since July)**, raindrop/reddit/gemini/android-gsa 1. Uneed (MCP 12-21): 10 votes, 0 reviews, DR 12, unchanged.
+
+Events 7d (bots inflate started/first_visit): puzzle_started 267 (prior 461), first_visit_ever 189 (372), **puzzle_completed 17 (11, +55%)**, grade_used 4 (41, the prior week's figure is likely bots), puzzle_shared 3 (4), calculator_used 1 (3), tier_unmatched **1** (0, first since pass 10). Completions, the one bot-proof signal, recovered to pass-11 levels.
+
+**Gates:** M1 **FAIL** (non-branded still @20–90; branded clicks up again). Per-date noindex: **TRIGGERED**, 4 weeks post-restore, 3rd consecutive pass not indexed, and now not even discovered. /learn: **indexation condition met** (xy-wing + swordfish + coloring indexed) but ranks are weak. Kakuro **GATED** (0 impressions).
+
+**Recommended next:** (1) Rob: noindex the per-date `/daily/{classic,killer}/YYYY-MM-DD` pages (`<meta name="robots" content="noindex,follow">` in `web/scripts/daily-pages.ts`) and drop them from the sitemap, keeping `/daily/`. That commit also pushes the 2027-01-29 inactivity deadline out. (2) Commit this log (passes 12 + 13) on a branch/PR, not straight to `main`. (3) Bot traffic is fading on its own; still track `puzzle_completed` + mobile visitors as the real-user proxy. A WAF rule is now optional, not urgent.
+
+## Pass 12 — 2026-12-07
+
+*7 days after pass 11. Canonical fix merged + deployed 11-30 15:36 UTC (PR #3, `9f181e4`). That merge reset the inactivity clock → next auto-disable ≈ **2027-01-29**.*
+
+**Deploy healthy:** `deploy` = active; scheduled runs succeeded 12-01, 12-02, 12-04, 12-05, 12-06, 12-07 (no 12-03-dated run — GitHub cron drift, the 12-04 00:58 run covered it). Curl 12-07: sitemap 447 `<loc>`, newest 12-07; per-date 11-27/12-02/12-07 all 200. GSC sitemap: Valid, 443 URLs, 0 errors, downloaded 12-05 → no resubmit.
+
+**Canonical loop: FIXED in prod (curl 12-07).** `/learn/xy-wing`, `/learn/swordfish` → **301** → `/learn-*` (200, self-canonical). `/daily` → 308 → `/daily/` (200, self-canonical). Every canary 200 page has a self-referencing canonical.
+
+**GSC 28d (11-09..12-06): 92 impressions / 21 clicks / avg position 32.3** (pass 11: 75 / 9 / 34.1). Impressions +23%, **clicks ×2.3** — all 21 on branded `/` (46 impr @1.7); 16 of them since 11-28, i.e. after the fix shipped. Still the post-cliff floor (0–9 impr/day). Other pages: /learn-xy-wing 29 @66, /classic **19** @6.6 (pass 11: 8), /privacy 12, calculator 10 @44, /learn-coloring 9 @49, /daily/ 6 @5.5, /learn 5 @8, /learn-forcing-chains 4, /learn-swordfish 4 @30, /learn-variants 4, /killer 3, /learn-advanced 3. Queries: xy-wing family ~23 @57–80 (incl. new "sudoku xyz wing explained" 1 @80), "killer sudoku calculator" 2 @84.5, "sudoku cage(s)" 2, "coloring sudoku" 1. **Zero hexadoku/16x16, evil, daily, grader, kakuro.**
+
+**Indexation (inspected 12-07; curl 12-07):**
+
+| URL | Coverage | Last crawl | Live |
+|---|---|---|---|
+| /killer-sudoku-calculator | Indexed | 11-25 | 200 |
+| /sudoku-16x16 | Indexed | 10-02 | 200 |
+| /grade | Indexed | 11-06 | 200 |
+| /evil-sudoku | Indexed | 11-27 | 200 |
+| /learn-xy-wing | Indexed | **12-05** | 200 |
+| /daily | Page with redirect | 12-02 | 308 → /daily/ |
+| /learn/xy-wing, /learn/swordfish | Page with redirect | 11-15 / **12-05** | **301** → /learn-x |
+| /daily/classic/2026-12-02 | Discovered – not indexed | never | 200 |
+| /daily/killer/2026-11-27 | Discovered – not indexed | never | 200 |
+
+No regressions. Google re-crawled `/learn/swordfish` after the fix (12-05) and should now see the 301.
+
+**Umami 7d (11-30..12-07): 621 pageviews / 586 visitors / 598 visits** vs prior 157 / 127 / 136 → ×4. **Anomaly: bots, ramping** — pv/day 9, 18, 16, 12, then **53, 121, 159, 205** from 12-04. Same fingerprints as pass 11, larger: SG 224 visitors (225 pv, 223 bounces, 0 s), US 155 (mostly Linux 1920×1080); browser Chrome 570 / device laptop 567; screens 1920×1080 293, 1280×1200 261; Chrome+laptop = 561 visitors, 484 bounces, **43 s total time**. `/` takes 285 pv; the rest is the same one-each crawl across old per-date pages. **Real traffic ≈ 25 visitors** (mobile 17 with 6004 s, plus a few non-Chrome) — down from ≈45, but the estimate is rough. Referrers 7d: google 8, ddg 1. Since 08-04: google 36, bing 15, chatgpt 11, ddg 7, yahoo 5, github 5, ecosia 3, uneed 2, yandex 2, google.co.uk 2, **fmhy.net 1 (unchanged)**, raindrop/reddit/gemini 1. Uneed (MCP 12-07): 10 votes, 0 reviews, **DR 12** (was 8).
+
+Events 7d (bot-inflated — these bots run JS): puzzle_started 253 (prior 154), first_visit_ever 175 (59), **puzzle_completed 11 (18)**, grade_used 7 (1), calculator_used 2 (1), puzzle_shared 1 (1), tier_unmatched 0. Completions — the one bot-proof signal — fell 39%.
+
+**Gates:** M1 **FAIL** (non-branded still @44–80; branded clicks up). Per-date noindex: **HOLD** — week 2 of "Discovered – not indexed" post-restore. /learn **HOLD** — loop fixed; `/learn-xy-wing` indexed but ranks ~66. Kakuro **GATED** (0 impressions).
+
+**Recommended next:** (1) Rob: the bot load is now ~95% of Umami and climbing daily — add a Cloudflare WAF/bot rule (e.g. challenge the SG Windows-10 1280×1200 and datacenter-ASN Chrome fingerprint) or Umami's bot filter, otherwise the Umami trend line is unreadable; at minimum, track `puzzle_completed` + mobile visitors as the real-user proxy. (2) Next pass: re-inspect `/learn-swordfish`, `/learn-coloring`, `/learn-forcing-chains` to confirm consolidation onto `/learn-*` after the 301s. (3) If per-date pages are still "Discovered – not indexed" at pass 13–14 (4 clean weeks), noindex them and keep `/daily/`.
 
 ## Pass 11 — 2026-11-30
 

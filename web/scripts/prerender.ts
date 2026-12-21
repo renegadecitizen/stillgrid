@@ -6,7 +6,7 @@
  *
  *   dist/daily/index.html              the archive index
  *   dist/daily/<kind>/<date>.html      one page per archived daily puzzle
- *   dist/sitemap.xml                   static sitemap + every archive URL
+ *   dist/sitemap.xml                   static sitemap + the /daily/ index
  *   dist/pool-16.json                  pre-generated 16×16 puzzles
  *
  * Daily puzzles are deterministic: the date seeds the generator, so the page
@@ -87,7 +87,7 @@ function main(): void {
   write("daily/index.html", renderArchiveIndex(today));
   console.log(`  wrote ${pages} daily pages + archive index`);
 
-  // The server merged archive URLs into the sitemap on the fly; do it here.
+  // The server merged daily URLs into the sitemap on the fly; do it here.
   // Read the pristine source rather than dist/sitemap.xml so that re-running
   // the prerender without a fresh `vite build` can't merge the daily URLs in
   // twice.
