@@ -241,6 +241,7 @@ function pageShell(opts: {
   title: string;
   description: string;
   canonicalPath: string;
+  noindex?: boolean;
   jsonLd: string[];
   body: string;
 }): string {
@@ -254,7 +255,7 @@ function pageShell(opts: {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#FAF7F2" />
     <title>${opts.title}</title>
-    <meta name="description" content="${opts.description}" />
+    <meta name="description" content="${opts.description}" />${opts.noindex ? '\n    <meta name="robots" content="noindex, follow" />' : ""}
     <link rel="canonical" href="${ORIGIN}${opts.canonicalPath}" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -403,6 +404,10 @@ export function renderDailyPage(kind: DailyKind, data: DailyData, today: string)
     title: `Daily ${label} Sudoku — ${pretty} | Stillgrid`,
     description,
     canonicalPath: `/daily/${kind}/${date}`,
+    // Per-date pages never indexed after the 2026-08-16 ranking drop (thin-page
+    // canary, docs/growth/measurement-log.md pass 13). Keep them crawlable and
+    // followable so their links still reach /daily/ and /learn-*; index /daily/ only.
+    noindex: true,
     jsonLd,
     body,
   });
@@ -504,19 +509,10 @@ export function renderArchiveIndex(today: string): string {
 
 // --- sitemap ----------------------------------------------------------------
 
-// Inject the /daily index + every archive date into the static sitemap. The
-// static file (web/public/sitemap.xml) stays the editable source of truth for
-// hand-maintained pages; daily URLs grow forward without a deploy.
+// Inject the /daily index into the static sitemap. The static file
+// (web/public/sitemap.xml) stays the editable source of truth for hand-maintained
+// pages. Per-date pages are noindex, so they stay out of the sitemap.
 export function mergeDailyIntoSitemap(staticXml: string, today: string): string {
-  const urls: string[] = [
-    `  <url>\n    <loc>${ORIGIN}/daily/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>`,
-  ];
-  for (const d of archiveDates(today)) {
-    for (const kind of DAILY_KINDS) {
-      urls.push(
-        `  <url>\n    <loc>${ORIGIN}/daily/${kind}/${d}</loc>\n    <lastmod>${d}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.4</priority>\n  </url>`,
-      );
-    }
-  }
-  return staticXml.replace("</urlset>", `${urls.join("\n")}\n</urlset>`);
+  const url = `  <url>\n    <loc>${ORIGIN}/daily/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>`;
+  return staticXml.replace("</urlset>", `${url}\n</urlset>`);
 }
