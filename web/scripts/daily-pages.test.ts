@@ -149,6 +149,7 @@ describe("renderDailyPage", () => {
     const html = renderDailyPage("classic", dailyData(), TODAY);
     expect(html).toContain("<title>Daily Classic Sudoku — July 6, 2026 | Stillgrid</title>");
     expect(html).toContain('rel="canonical" href="https://stillgrid.app/daily/classic/2026-07-06"');
+    expect(html).toContain('<meta name="robots" content="noindex, follow" />');
     expect(html).toContain('href="/?d=classic&amp;date=2026-07-06"');
     // Play CTAs are SPA entry URLs, not pages to index.
     expect(html).toContain('rel="nofollow" href="/?d=classic&amp;date=2026-07-06"');
@@ -180,19 +181,21 @@ describe("renderArchiveIndex", () => {
     expect(html).toContain(`href="/daily/classic/${TODAY}"`);
     expect(html).toContain(`href="/daily/killer/${ARCHIVE_START}"`);
     expect(html).toContain("(today)");
+    // The index is the one daily URL meant to be indexed.
+    expect(html).not.toContain('name="robots"');
   });
 });
 
 describe("mergeDailyIntoSitemap", () => {
   const staticXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://stillgrid.app/</loc>\n  </url>\n</urlset>`;
-  it("keeps static entries and appends index + per-date URLs", () => {
+  it("keeps static entries and appends only the /daily/ index", () => {
     const merged = mergeDailyIntoSitemap(staticXml, TODAY);
     expect(merged).toContain("<loc>https://stillgrid.app/</loc>");
     expect(merged).toContain("<loc>https://stillgrid.app/daily/</loc>");
-    expect(merged).toContain(`<loc>https://stillgrid.app/daily/classic/${TODAY}</loc>`);
-    expect(merged).toContain(`<loc>https://stillgrid.app/daily/killer/${ARCHIVE_START}</loc>`);
-    expect(merged.trim().endsWith("</urlset>")).toBe(true);
-    // lastmod on a per-date URL is that date — a fresh signal every day.
     expect(merged).toContain(`<lastmod>${TODAY}</lastmod>`);
+    // Per-date pages are noindex, so they must not be in the sitemap.
+    expect(merged).not.toContain("/daily/classic/");
+    expect(merged).not.toContain("/daily/killer/");
+    expect(merged.trim().endsWith("</urlset>")).toBe(true);
   });
 });

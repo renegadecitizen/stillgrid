@@ -100,13 +100,19 @@ check("daily archive pre-rendered", () => {
     throw new Error(`asymmetric archive: ${classic.length} classic vs ${killer.length} killer`);
   }
   if (classic.length < 30) throw new Error(`only ${classic.length} dates rendered`);
+  const sample = readFileSync(resolve(DIST, "daily/classic", classic[0]), "utf8");
+  if (!sample.includes('name="robots" content="noindex, follow"')) {
+    throw new Error(`per-date page ${classic[0]} is missing noindex`);
+  }
+  const index = readFileSync(resolve(DIST, "daily/index.html"), "utf8");
+  if (index.includes('name="robots"')) throw new Error("/daily/ index must stay indexable");
   return `${classic.length + killer.length} pages`;
 });
 
-check("sitemap includes the archive", () => {
+check("sitemap lists /daily/ but no per-date pages", () => {
   const xml = readFileSync(resolve(DIST, "sitemap.xml"), "utf8");
-  const dailyUrls = (xml.match(/\/daily\//g) ?? []).length;
-  if (dailyUrls < 30) throw new Error(`only ${dailyUrls} daily URLs in sitemap`);
+  if (!xml.includes("/daily/</loc>")) throw new Error("/daily/ index missing from sitemap");
+  if (/\/daily\/(classic|killer)\//.test(xml)) throw new Error("per-date daily URLs in sitemap (they are noindex)");
   // A double-merge would duplicate every URL; make sure that didn't happen.
   const urls = xml.match(/<loc>([^<]+)<\/loc>/g) ?? [];
   const unique = new Set(urls);
